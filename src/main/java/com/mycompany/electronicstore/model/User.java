@@ -34,7 +34,7 @@ public class User {
     @NotNull
     @Pattern(regexp = "[A-Za-z0-9 ]+",
             message = "Must contain lowercase, uppercase letters, numbers or spaces.")
-    private String name;
+    private String nickname;
     @NotNull
     @Pattern(regexp = "[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}", message = "Must be a valid e-mail address")
     @Column(unique = true)
@@ -57,8 +57,8 @@ public class User {
         return lastName;
     }
 
-    public String getName() {
-        return name;
+    public String getNickname() {
+        return nickname;
     }
 
     public String getEmail() {
@@ -81,8 +81,8 @@ public class User {
         this.lastName = lastName;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setNickname(String name) {
+        this.nickname = name;
     }
 
     public void setEmail(String email) {

@@ -103,9 +103,9 @@ public class OrderController {
         } else {
             User user = new User();
             if(authUser.getAttribute("name")!=null) {
-                user.setName(authUser.getAttribute("name"));
+                user.setNickname(authUser.getAttribute("name"));
             } else {
-                user.setName(Optional.of(
+                user.setNickname(Optional.of(
                         (String)authUser.getAttribute("nickname")).orElse(""));
             }           
             user.setEmail(authUser.getEmail());

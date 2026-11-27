@@ -33,8 +33,8 @@ public class UserTests {
         user=new User();
         user.setFirstName("Firstname");
         user.setLastName("Lastname");
+        user.setNickname("Some User");
         user.setEmail("mail@mail.com");
-        user.setPassword("q1w2e3r4");
         user.setPhone("380123456789");
     }
     
@@ -46,8 +46,8 @@ public class UserTests {
         
         assertEquals("Firstname", user.getFirstName());
         assertEquals("Lastname", user.getLastName());
+        assertEquals("Some User", user.getNickname());
         assertEquals("mail@mail.com", user.getEmail());
-        assertEquals("q1w2e3r4", user.getPassword());
         assertEquals("380123456789", user.getPhone());
         assertEquals(0, violations.size()); 
     }
@@ -65,10 +65,31 @@ public class UserTests {
     }
     
     public static Stream<Arguments> provideInvalidNames(){
-        return Stream.of(Arguments.of("john", "john"),
-                Arguments.of("JoHn", "JoHn"),                
-                Arguments.of("", ""),
-                Arguments.of(null, null));
+        return Stream.of(Arguments.of("", ""),
+                Arguments.of("****", "****"),
+                Arguments.of("////", "////"),
+                Arguments.of("++++", "++++"),
+                Arguments.of("%%%%", "%%%%"));
+    }
+    
+    @ParameterizedTest
+    @MethodSource("provideInvalidNicknames")
+    public void createUserWithInvalidNickname(String input, String errorValue){
+        user.setNickname(input);
+        ValidatorFactory factory=Validation.buildDefaultValidatorFactory();
+        Validator validator=factory.getValidator();
+        Set<ConstraintViolation<User>> violations=validator.validate(user);
+        
+        assertEquals(1, violations.size());
+    }
+    
+    public static Stream<Arguments> provideInvalidNicknames(){
+        return Stream.of(Arguments.of("", ""),
+                Arguments.of(null, null),
+                Arguments.of("****", "****"),
+                Arguments.of("////", "////"),
+                Arguments.of("++++", "++++"),
+                Arguments.of("%%%%", "%%%%"));
     }
     
     @ParameterizedTest
@@ -88,26 +109,6 @@ public class UserTests {
                 Arguments.of("mail", "mail"),
                 Arguments.of("", ""),
                 Arguments.of(null, null));
-    }
-    
-    @ParameterizedTest
-    @MethodSource("provideInvalidPasswords")
-    public void createUserWithInvalidPassword(String input, String errorValue){
-        user.setEmail(input);
-        ValidatorFactory factory=Validation.buildDefaultValidatorFactory();
-        Validator validator=factory.getValidator();
-        Set<ConstraintViolation<User>> violations=validator.validate(user);
-        
-        assertEquals(1, violations.size());
-    }
-    
-    public static Stream<Arguments> provideInvalidPasswords(){
-        return Stream.of(Arguments.of("", ""),
-                Arguments.of(null, null),
-                Arguments.of("aaaaaaaa", "aaaaaaaa"),
-                Arguments.of("111111", "111111"),
-                Arguments.of("a1a1", "a1a1"),
-                Arguments.of("a1a1@", "a1a1@"));
     }
     
     @ParameterizedTest

@@ -29,8 +29,7 @@ public class OrderTests {
     
     @BeforeEach
     public void init(){
-        order=new Order();      
-        order.setUserId("12345");
+        order=new Order();
         Laptop laptop=new Laptop();
         laptop.setId(1);
         order.setLaptops(Arrays.asList(laptop));
@@ -43,6 +42,11 @@ public class OrderTests {
         Accesorie acc=new Accesorie();
         acc.setId(4);
         order.setAcc(Arrays.asList(acc));
+        User user = new User();
+        user.setId(123L);
+        user.setNickname("someUser");
+        user.setEmail("someuser@mail.com");
+        order.setUser(user);
         order.setExecuted(true);        
     }
     
@@ -52,7 +56,7 @@ public class OrderTests {
         Validator validator=factory.getValidator();
         Set<ConstraintViolation<Order>> violations=validator.validate(order);
         
-        assertEquals(order.getUserId(),"12345");
+        assertEquals((long)order.getUser().getId(),123L);
         assertEquals("1", order.getLaptops().stream().map(c->""+c.getId())
                 .collect(Collectors.joining()));
         assertEquals("2", order.getTvs().stream().map(c->""+c.getId())
@@ -69,8 +73,8 @@ public class OrderTests {
     }
     
     @Test
-    public void createOrderWithInvalidUserId(){
-        order.setUserId(null);
+    public void createOrderWithNullUser(){
+        order.setUser(null);
         ValidatorFactory factory=Validation.buildDefaultValidatorFactory();
         Validator validator=factory.getValidator();
         Set<ConstraintViolation<Order>> violations=validator.validate(order);

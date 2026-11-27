@@ -41,7 +41,11 @@ public class OrderServiceTests {
         order=new Order();
         order.setId(1);
         order.setExecuted(true);
-        order.setUserId("12345");
+        User user = new User();
+        user.setId(123L);
+        user.setNickname("someUser");
+        user.setEmail("someuser@mail.com");
+        order.setUser(user);
         Mockito.when(orderRepo.findById(1L)).thenReturn(Optional.of(order));
         Mockito.when(orderRepo.findById(2L)).thenReturn(Optional.empty());
         Mockito.when(orderRepo.findAll()).thenReturn(Arrays.asList(order));

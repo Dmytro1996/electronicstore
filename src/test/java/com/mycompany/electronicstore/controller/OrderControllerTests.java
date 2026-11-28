@@ -103,17 +103,7 @@ public class OrderControllerTests {
         SecurityContextHolderAwareRequestFilter authInjector= new SecurityContextHolderAwareRequestFilter();
         authInjector.afterPropertiesSet();
         mockMvc=MockMvcBuilders.webAppContextSetup(context)
-                .apply(SecurityMockMvcConfigurers.springSecurity()).build();
-        User user =new User();
-        user.setFirstName("Bob");
-        user.setLastName("Robertson");
-        user.setEmail("bob@mail.com");
-        user.setNickname("Bob");
-        Authentication auth=new UsernamePasswordAuthenticationToken(user,
-                "A12345#",Arrays.asList(new SimpleGrantedAuthority[]{new SimpleGrantedAuthority("ADMIN")}));
-        SecurityContext securityContext=Mockito.mock(SecurityContext.class);
-        Mockito.when(securityContext.getAuthentication()).thenReturn(auth);
-        SecurityContextHolder.setContext(securityContext);      
+                .apply(SecurityMockMvcConfigurers.springSecurity()).build();      
     }
     
     @Test

@@ -85,7 +85,7 @@ public class OrderController {
     }    
     
     @PostMapping("/create")
-    public String create(@AuthenticationPrincipal OidcUser authUser){        
+    public String create(@AuthenticationPrincipal OidcUser authUser){
         Order order=new Order();        
         order.setTvs((basket.stream().filter(c->c instanceof Television)
                 .map(c->(Television)c)).collect(Collectors.toList()));
@@ -133,7 +133,7 @@ public class OrderController {
     public String filter(@RequestParam("isExecuted") String isExecuted,Model model){
         logger.info("isExecuted: "+isExecuted);
         logger.info("isExecuted equals to \"all\": "+!isExecuted.equals("all"));
-        if(!isExecuted.equals("all")){
+        if(!isExecuted.toLowerCase().equals("all")){
             logger.info("inside if block in OrderController.filter()");
             model.addAttribute("orders", orderService.getAll().stream().filter(o->
                     o.isExecuted()==Boolean.valueOf(isExecuted)).collect(Collectors.toList()));

@@ -50,14 +50,8 @@ public class LaptopControllerTests {
     
     @Test
     public void buyTest() throws Exception{
-        //int sizeBefore=basket.size();
         mockMvc.perform(MockMvcRequestBuilders.post("/laptop/buy/1"))
                 .andExpect(MockMvcResultMatchers.status().is3xxRedirection());
-                //.andExpect(MockMvcResultMatchers.model().attributeExists("basket"));
-        /*List<Commodity> actualBasket=(List<Commodity>)mockMvc.perform(MockMvcRequestBuilders.get("/laptop/all"))
-                .andReturn().getModelAndView().getModel().get("basket");
-        assertTrue(actualBasket.contains(laptopService.readById(1)));*/
-        //assertEquals(sizeBefore+1,basket.size());
     }
     
     @Test

@@ -31,7 +31,7 @@
             </tr>
             <tr>
                 <td>Ordered by:</td>
-                <td>${order.getUser().getName()}</td>
+                <td>${order.getUser().getNickname()}</td>
             </tr>
             <tr>
                 <td>Email:</td>
@@ -71,6 +71,7 @@
                         "</form>"
                     );
                 }
-            %>            
+            %> 
+        <script src="javascript/index.js"></script>
     </body>
 </html>

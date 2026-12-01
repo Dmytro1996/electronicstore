@@ -8,7 +8,6 @@ package com.mycompany.electronicstore.controllers;
 import com.mycompany.electronicstore.model.Commodity;
 import com.mycompany.electronicstore.service.OrderService;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
@@ -34,17 +33,11 @@ public class HomeController {
     Logger logger=LoggerFactory.getLogger(HomeController.class);
    
     @RequestMapping({"/","/index"})
-    public String home(Model model, @AuthenticationPrincipal OidcUser user){
+    public String home(Model model){
         List<? extends Commodity> comms=orderService.getAll().stream()
                 .map(c->c.getCommodities()).flatMap(Collection::stream).distinct()
                 .sorted((c1,c2)->{return c2.getOrders().size()-c1.getOrders().size();})
-                .limit(4).collect(Collectors.toList()); 
-        logger.info("User info:\n");
-        logger.info("User is null:"+(user==null));
-        logger.info("User: "+(user==null?"null":user.getGivenName()));
-        logger.info("User id: "+(user==null?"null":user.getName()));
-        logger.info("Authorities:"+(user==null?"null":user.getAuthorities()));
-        logger.info("Comms:"+comms.toString());
+                .limit(4).collect(Collectors.toList());
         model.addAttribute("popularCommodities", comms);        
         model.addAttribute("basket",basket.stream().collect(Collectors.toList()));
         return "index";        

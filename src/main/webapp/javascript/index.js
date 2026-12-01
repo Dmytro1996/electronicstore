@@ -95,55 +95,48 @@ if(document.querySelector('.shouldBasketBeOpened')!==null){
     openBasket(document.querySelector('#popup_window'));
 }
 
-var loginMenuOpenerBtn=document.querySelector('#loginMenuOpener');
-if(loginMenuOpenerBtn!==null){loginMenuOpenerBtn.addEventListener('click',openLoginMenu);}
-function openLoginMenu(){
-    //window.addEventListener('click',closeDropDownMenu);
-    document.querySelector('#loginMenu').style.display='block';
-    loginMenuOpenerBtn.removeEventListener('click',openLoginMenu);
-    loginMenuOpenerBtn.addEventListener('click',closeLoginMenu);    
-}
-function closeLoginMenu(){
-    document.querySelector('#loginMenu').style.display='none';
-    loginMenuOpenerBtn.removeEventListener('click',closeLoginMenu);
-    //window.removeEventListener('click',closeDropDownMenu);
-    loginMenuOpenerBtn.addEventListener('click',openLoginMenu);
-}
-let loginBtn=document.querySelector('#loginButton');
-if(loginBtn!==null){loginBtn.addEventListener('click',showLoginForm);}
-if(document.getElementById('userNotFoundErrorMessage')!==null){
-    showLoginForm();
-}
-var loginToOrder=document.querySelector('#loginToOrder');
-if(loginToOrder!==null){
-    loginToOrder.onclick=function(){  
-        const basket = document.getElementById('popup_window');
-        closeBasket(basket);
-        showLoginForm();    
-};
-}
-function showLoginForm(){
-    overlay.classList.add('active');
-    document.querySelector("#loginFormContainer").style.display='block';    
-}
-let closeLoginFormBtn=document.querySelector('#closeLoginForm');
-closeLoginFormBtn.addEventListener('click',closeLoginForm);
-function closeLoginForm(){
-    overlay.classList.remove('active');
-    document.querySelector("#loginFormContainer").style.display='none';
+function openForm() {
+  document.getElementById("myForm").style.display = "block";
 }
 
-window.onclick=function(event){    
-    if(event.target!==loginMenuOpenerBtn){
-        //if(event.target!==loginToOrder){
-            if(document.querySelector('#loginMenu')!==null && 
-                    document.querySelector('#loginMenu').style.display==='block'){
-                closeLoginMenu();
-            }
-        //}
-    }    
-};
+function closeForm() {
+  document.getElementById("myForm").style.display = "none";
+}
 
+async function send_to_ai_chat() {
+    if(document.getElementById("chat-history").value.trim().length < 1) {
+        document.getElementById("chat-history").value = 
+                document.getElementById("chat-history").getAttribute("placeholder");
+    }
+    user_input = document.getElementById("ai-message-input").value;
+    document.getElementById("chat-history").value = 
+            document.getElementById("chat-history").value + "\n\nYou:" 
+            + user_input;    
+    document.getElementById("ai-message-input").value = "";
+    try {
+        const response = await fetch("/aichat/send-message", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: new URLSearchParams({message: user_input})
+        });
+        response_json = await response.json();//.message;
+        document.getElementById("chat-history").value = 
+                document.getElementById("chat-history").value + "\n\n" 
+                + response_json.message;
+    } catch(error) {
+        document.getElementById("chat-history").value = 
+                document.getElementById("chat-history").value + "\n\n" 
+                + "Sorry. An error occured while acccessing the chatbot."
+                + "Please, try again later.";
+    }
+    sessionStorage.setItem("ai-chat-conversation", 
+        document.getElementById("chat-history").value);
+}
 
-
-
+if(sessionStorage.getItem("ai-chat-conversation")!==undefined || 
+                sessionStorage.getItem("ai-chat-conversation")!==null) {
+        document.getElementById("chat-history").value = 
+                sessionStorage.getItem("ai-chat-conversation");
+}

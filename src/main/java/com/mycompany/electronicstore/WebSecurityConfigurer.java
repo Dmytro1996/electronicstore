@@ -5,63 +5,41 @@
  */
 package com.mycompany.electronicstore;
 
-import com.mycompany.electronicstore.model.Commodity;
-import java.util.ArrayList;
-import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Scope;
-import org.springframework.context.annotation.ScopedProxyMode;
-import org.springframework.http.HttpMethod;
-import org.springframework.security.authentication.AuthenticationProvider;
-import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
-import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
+import org.springframework.core.env.Environment;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.web.context.WebApplicationContext;
+import org.springframework.security.web.SecurityFilterChain;
 
 /**
  *
  * @author dmytr
  */
 @Configuration
-@EnableWebSecurity
-@EnableGlobalMethodSecurity(
+@EnableWebSecurity(debug = true)
+@EnableMethodSecurity(
         prePostEnabled=true,
         securedEnabled=true,
         jsr250Enabled=true        
 )
-public class WebSecurityConfigurer extends WebSecurityConfigurerAdapter {
-    
-    @Override
-    protected void configure(HttpSecurity http) throws Exception{
-        http.authorizeRequests().antMatchers("/users/create","/index","/acc/**",
-                "/tv/**","/laptop/**","/mobile/**","/orders/**","/javascript/**",
-                "/images/**","/css/**").permitAll().anyRequest().authenticated()
-                .and().formLogin().loginPage("/").loginProcessingUrl("/login")
-                .defaultSuccessUrl("/index").failureUrl("/index?userNotFound=true")
-                .permitAll().and().logout().logoutUrl("/logout")
-                .logoutSuccessUrl("/index").deleteCookies("JSESSIONID");
-        http.csrf().disable();
-    }
+public class WebSecurityConfigurer {
     
     @Autowired
-    public void configureGlobal(AuthenticationManagerBuilder auth, AuthenticationProvider provider) throws Exception{        
-        auth.authenticationProvider(provider);
-    }
+    private Environment env;
     
     @Bean
-    public BCryptPasswordEncoder passwordEncoder(){
-        return new BCryptPasswordEncoder();
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) {
+        return http.authorizeHttpRequests(auth -> {auth.requestMatchers("/users/create","/index","/acc/**",
+                "/tv/**","/laptop/**","/mobile/**",/*"/orders/**",*/"/javascript/**",
+                "/aichat/**",
+                "/images/**","/css/**", "/", "/WEB-INF/**").permitAll();
+                auth.anyRequest().authenticated();}
+        )
+                .logout(logout -> logout.logoutSuccessUrl("/index"))
+                .csrf(csfr -> csfr.disable())
+                .build();
     }
-    
-    /*@Bean
-    @Scope(value=WebApplicationContext.SCOPE_SESSION,
-            proxyMode=ScopedProxyMode.TARGET_CLASS)
-    public List<Commodity> bakset(){
-        return new ArrayList<Commodity>();
-    }*/
 }

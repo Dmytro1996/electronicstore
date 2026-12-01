@@ -5,12 +5,11 @@
  */
 package com.mycompany.electronicstore.controller;
 
-import com.mycompany.electronicstore.service.impl.UserServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
@@ -30,10 +29,7 @@ public class AccesorieControllerTests {
     private MockMvc mockMvc;
     
     @Autowired
-    private WebApplicationContext context;
-    
-    @Autowired
-    private UserServiceImpl userService;    
+    private WebApplicationContext context; 
     
     @Test
     public void getAllTest() throws Exception{

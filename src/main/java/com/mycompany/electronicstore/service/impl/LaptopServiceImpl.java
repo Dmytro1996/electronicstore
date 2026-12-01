@@ -10,7 +10,8 @@ import com.mycompany.electronicstore.repository.LaptopRepository;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import com.mycompany.electronicstore.service.LaptopService;
-import javax.persistence.EntityNotFoundException;
+import jakarta.persistence.EntityNotFoundException;
+import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.stereotype.Service;
 
 /**
@@ -20,8 +21,12 @@ import org.springframework.stereotype.Service;
 @Service
 public class LaptopServiceImpl implements LaptopService {
     
+    private final LaptopRepository laptopRepo;
+
     @Autowired
-    LaptopRepository laptopRepo;
+    public LaptopServiceImpl(LaptopRepository laptopRepo) {
+        this.laptopRepo = laptopRepo;
+    }
     
     public String getByCriterias(double minPrice,double maxPrice,String screenSize,
            String brand,String resolution,String[] operMem,String intMem){
@@ -46,7 +51,9 @@ public class LaptopServiceImpl implements LaptopService {
         throw new EntityNotFoundException("Laptop wit id="+id+" not found");
     }
     
+    @Tool
     public List<Laptop> getAll(){
+        System.out.println("Tool called.");
         return laptopRepo.findAll();
     }
 }

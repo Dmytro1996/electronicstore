@@ -13,7 +13,8 @@ import com.mycompany.electronicstore.service.AccesorieService;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
-import javax.persistence.EntityNotFoundException;
+import jakarta.persistence.EntityNotFoundException;
+import org.springframework.ai.tool.annotation.Tool;
 /**
  *
  * @author dmytr
@@ -21,8 +22,12 @@ import javax.persistence.EntityNotFoundException;
 @Service
 public class AccesorieServiceImpl implements AccesorieService{
     
+    private final AccesorieRepository accRepo;
+
     @Autowired
-    private AccesorieRepository accRepo;
+    public AccesorieServiceImpl(AccesorieRepository accRepo) {
+        this.accRepo = accRepo;
+    }
 
     public String getByCriterias(double minPrice,double maxPrice,String brand,String[] name){
         List<Accesorie> acc=accRepo.findByPrice(minPrice, maxPrice);
@@ -48,6 +53,7 @@ public class AccesorieServiceImpl implements AccesorieService{
                 .collect(Collectors.toList());
     }
 
+    @Tool
     public List<Accesorie> getAll(){
         return accRepo.findAll();
     }   

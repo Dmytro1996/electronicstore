@@ -5,24 +5,26 @@
  */
 package com.mycompany.electronicstore.controllers;
 
-import com.mycompany.electronicstore.details.UserDetailsImpl;
 import com.mycompany.electronicstore.model.Accesorie;
 import com.mycompany.electronicstore.model.Commodity;
 import com.mycompany.electronicstore.model.Laptop;
 import com.mycompany.electronicstore.model.MobileDevice;
 import com.mycompany.electronicstore.model.Order;
 import com.mycompany.electronicstore.model.Television;
+import com.mycompany.electronicstore.model.User;
 import com.mycompany.electronicstore.service.OrderService;
 import com.mycompany.electronicstore.service.UserService;
-import com.mycompany.electronicstore.service.impl.UserServiceImpl;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -40,19 +42,26 @@ import org.springframework.web.bind.annotation.RequestParam;
 @RequestMapping("/orders")
 public class OrderController {
     
-    private OrderService orderService;
-    Logger logger=LoggerFactory.getLogger(OrderController.class);
-    private List<Commodity> basket;
-    @Autowired
-    private UserServiceImpl userService;
+    private final OrderService orderService;
+    
+    private final Logger logger=LoggerFactory.getLogger(OrderController.class);
+    
+    private final List<Commodity> basket;
+    
+    private final JavaMailSender emailSender;
+    
+    private final UserService userService;
     
     @Autowired
-    public OrderController(OrderService orderService, List<Commodity> basket){
+    public OrderController(OrderService orderService, List<Commodity> basket, 
+            UserService userService, JavaMailSender emailSender){
         this.orderService=orderService;
         this.basket=basket;
+        this.userService = userService;
+        this.emailSender = emailSender;
     }
     
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/all")
     public String getAll(Model model){
         model.addAttribute("orders", orderService.getAll());
@@ -60,14 +69,15 @@ public class OrderController {
         return "orders";
     }
     
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/read/{id}")
     public String read(@PathVariable("id")long id, Model model){
-        model.addAttribute("order", orderService.readById(id));
-        return "/order-details";
+        Order order=orderService.readById(id);
+        model.addAttribute("order", order);
+        return "order-details";
     }
     
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/delete/{id}")
     public String delete(@PathVariable("id")long id){
         orderService.delete(id);
@@ -75,7 +85,7 @@ public class OrderController {
     }    
     
     @PostMapping("/create")
-    public String create(){
+    public String create(@AuthenticationPrincipal OidcUser authUser){
         Order order=new Order();        
         order.setTvs((basket.stream().filter(c->c instanceof Television)
                 .map(c->(Television)c)).collect(Collectors.toList()));
@@ -85,9 +95,26 @@ public class OrderController {
                 .map(c->(Laptop)c)).collect(Collectors.toList()));
         order.setAcc((basket.stream().filter(c->c instanceof Accesorie)
                 .map(c->(Accesorie)c)).collect(Collectors.toList()));
-        UserDetailsImpl user=(UserDetailsImpl)SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        order.setUser(userService.readById(user.getId()));
+        Optional<User> optionalUser = userService.getAll().stream().filter(
+                savedUser -> savedUser.getEmail().equals(authUser.getEmail()))
+                .findFirst();
+        if(optionalUser.isPresent()) {
+            order.setUser(optionalUser.get());
+        } else {
+            User user = new User();
+            if(authUser.getAttribute("name")!=null) {
+                user.setNickname(authUser.getAttribute("name"));
+            } else {
+                user.setNickname(Optional.of(
+                        (String)authUser.getAttribute("nickname")).orElse(""));
+            }           
+            user.setEmail(authUser.getEmail());
+            user.setFirstName(authUser.getAttribute("given_name"));
+            user.setLastName(authUser.getAttribute("last_name"));
+            order.setUser(userService.create(user));
+        }
         orderService.create(order);
+        sendEmail(authUser.getAttribute("name"), authUser.getEmail());        
         basket.clear();        
         return "redirect:/index";
     }    
@@ -104,7 +131,10 @@ public class OrderController {
     
     @PostMapping("/filter")
     public String filter(@RequestParam("isExecuted") String isExecuted,Model model){
-        if(!isExecuted.equals("All")){
+        logger.info("isExecuted: "+isExecuted);
+        logger.info("isExecuted equals to \"all\": "+!isExecuted.equals("all"));
+        if(!isExecuted.toLowerCase().equals("all")){
+            logger.info("inside if block in OrderController.filter()");
             model.addAttribute("orders", orderService.getAll().stream().filter(o->
                     o.isExecuted()==Boolean.valueOf(isExecuted)).collect(Collectors.toList()));
             return "orders";
@@ -118,5 +148,16 @@ public class OrderController {
         order.setExecuted(true);
         orderService.create(order);
         return "redirect:/orders/read/"+id;
+    }
+    
+    private void sendEmail(String username, String receiver){
+        String emailText="Hi "+username+"! Your order have been received and"+
+                " will be processed. You will be contacted by manager soon enough.";
+        SimpleMailMessage message=new SimpleMailMessage();
+        message.setTo(receiver);
+        message.setSubject("New order");
+        message.setText(emailText);
+        emailSender.send(message);
+        logger.info("Email sent");
     }
 }

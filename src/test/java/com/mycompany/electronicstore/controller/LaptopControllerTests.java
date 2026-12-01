@@ -7,13 +7,10 @@ package com.mycompany.electronicstore.controller;
 
 import com.mycompany.electronicstore.model.Commodity;
 import com.mycompany.electronicstore.service.LaptopService;
-import java.util.List;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
@@ -53,14 +50,8 @@ public class LaptopControllerTests {
     
     @Test
     public void buyTest() throws Exception{
-        //int sizeBefore=basket.size();
         mockMvc.perform(MockMvcRequestBuilders.post("/laptop/buy/1"))
                 .andExpect(MockMvcResultMatchers.status().is3xxRedirection());
-                //.andExpect(MockMvcResultMatchers.model().attributeExists("basket"));
-        /*List<Commodity> actualBasket=(List<Commodity>)mockMvc.perform(MockMvcRequestBuilders.get("/laptop/all"))
-                .andReturn().getModelAndView().getModel().get("basket");
-        assertTrue(actualBasket.contains(laptopService.readById(1)));*/
-        //assertEquals(sizeBefore+1,basket.size());
     }
     
     @Test

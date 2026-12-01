@@ -8,7 +8,6 @@ package com.mycompany.electronicstore.controllers;
 import com.mycompany.electronicstore.model.Commodity;
 import com.mycompany.electronicstore.service.OrderService;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
@@ -36,8 +35,7 @@ public class HomeController {
         List<? extends Commodity> comms=orderService.getAll().stream()
                 .map(c->c.getCommodities()).flatMap(Collection::stream).distinct()
                 .sorted((c1,c2)->{return c2.getOrders().size()-c1.getOrders().size();})
-                .limit(4).collect(Collectors.toList());        
-        logger.info("Comms:"+comms.toString());
+                .limit(4).collect(Collectors.toList());
         model.addAttribute("popularCommodities", comms);        
         model.addAttribute("basket",basket.stream().collect(Collectors.toList()));
         return "index";        

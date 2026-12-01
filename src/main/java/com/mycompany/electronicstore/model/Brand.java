@@ -5,16 +5,17 @@
  */
 package com.mycompany.electronicstore.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.List;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Pattern;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 
 /**
  *
@@ -32,12 +33,16 @@ public class Brand {
             message = "Wrong brand name.Must start with a capital letter followed by one or more lowercase letters")
     private String name;
     @OneToMany(mappedBy="brand")
+    @JsonIgnore
     private List<Television> tvs;
     @OneToMany(mappedBy="brand")
+    @JsonIgnore
     private List<Laptop> laptops;
     @OneToMany(mappedBy="brand")
+    @JsonIgnore
     private List<MobileDevice> mobiles;
     @OneToMany(mappedBy="brand")
+    @JsonIgnore
     private List<Accesorie> accesories;
 
     public Brand() {

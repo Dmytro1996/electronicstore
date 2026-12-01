@@ -10,7 +10,8 @@ import com.mycompany.electronicstore.repository.TelevisionRepository;
 import com.mycompany.electronicstore.service.TelevisionService;
 import java.util.List;
 import java.util.stream.Collectors;
-import javax.persistence.EntityNotFoundException;
+import jakarta.persistence.EntityNotFoundException;
+import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -21,8 +22,12 @@ import org.springframework.stereotype.Service;
 @Service
 public class TvServiceImpl implements TelevisionService {
     
+    private final TelevisionRepository tvRepo;
+
     @Autowired
-    TelevisionRepository tvRepo;
+    public TvServiceImpl(TelevisionRepository tvRepo) {
+        this.tvRepo = tvRepo;
+    }
     
     public String getByCriterias(double minPrice,double maxPrice,String screenSize,
            String brand,String resolution,String[] smartTv,String[]  threeD){
@@ -51,6 +56,7 @@ public class TvServiceImpl implements TelevisionService {
         throw new EntityNotFoundException("TV wit id="+id+" not found");
     }
     
+    @Tool
     public List<Television> getAll(){
         return tvRepo.findAll();
     }

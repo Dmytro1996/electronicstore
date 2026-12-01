@@ -8,10 +8,10 @@ package com.mycompany.electronicstore.model;
 import java.util.Arrays;
 import java.util.Set;
 import java.util.stream.Collectors;
-import javax.validation.ConstraintViolation;
-import javax.validation.Validation;
-import javax.validation.Validator;
-import javax.validation.ValidatorFactory;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
+import jakarta.validation.ValidatorFactory;
 import static org.junit.Assert.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertIterableEquals;
 import org.junit.jupiter.api.BeforeEach;
@@ -26,17 +26,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 public class OrderTests {
     
     private static Order order;
-    private static User user;
     
     @BeforeEach
     public void init(){
         order=new Order();
-        user =new User();
-        user.setFirstName("Firstname");
-        user.setLastName("Lastname");
-        user.setEmail("mail@mail.com");
-        user.setPassword("q1w2e3r4");        
-        order.setUser(user);
         Laptop laptop=new Laptop();
         laptop.setId(1);
         order.setLaptops(Arrays.asList(laptop));
@@ -49,6 +42,11 @@ public class OrderTests {
         Accesorie acc=new Accesorie();
         acc.setId(4);
         order.setAcc(Arrays.asList(acc));
+        User user = new User();
+        user.setId(123L);
+        user.setNickname("someUser");
+        user.setEmail("someuser@mail.com");
+        order.setUser(user);
         order.setExecuted(true);        
     }
     
@@ -58,7 +56,7 @@ public class OrderTests {
         Validator validator=factory.getValidator();
         Set<ConstraintViolation<Order>> violations=validator.validate(order);
         
-        assertEquals(order.getUser().getEmail(),user.getEmail());
+        assertEquals((long)order.getUser().getId(),123L);
         assertEquals("1", order.getLaptops().stream().map(c->""+c.getId())
                 .collect(Collectors.joining()));
         assertEquals("2", order.getTvs().stream().map(c->""+c.getId())
@@ -75,7 +73,7 @@ public class OrderTests {
     }
     
     @Test
-    public void createOrderWithInvalidUser(){
+    public void createOrderWithNullUser(){
         order.setUser(null);
         ValidatorFactory factory=Validation.buildDefaultValidatorFactory();
         Validator validator=factory.getValidator();

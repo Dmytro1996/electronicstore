@@ -33,7 +33,7 @@
         <p id="totalSum">Total sum:${basket.stream().map(c->c.getPrice()).sum()}</p>
     </div>
     <sec:authorize access="!isAuthenticated()">
-        <p>To make an order <span id="loginToOrder">login</span> or <a href="/users/create">register</a></p>
+        <p>To make an order <a href="/oauth2/authorization/okta">login or register</a></p>
     </sec:authorize>
     <sec:authorize access="isAuthenticated()">
         <div class="buyingProposal">To make an order add something into basket, please</div>

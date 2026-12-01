@@ -14,14 +14,14 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-import javax.persistence.EntityNotFoundException;
+import jakarta.persistence.EntityNotFoundException;
 import static org.junit.Assert.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertIterableEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 /**
  *
@@ -30,7 +30,7 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 public class OrderServiceTests {
     
     private static OrderService orderService;
-    @MockBean
+    @MockitoBean
     private static OrderRepository orderRepo;
     private static Order order;
     
@@ -41,7 +41,11 @@ public class OrderServiceTests {
         order=new Order();
         order.setId(1);
         order.setExecuted(true);
-        order.setUser(new User());
+        User user = new User();
+        user.setId(123L);
+        user.setNickname("someUser");
+        user.setEmail("someuser@mail.com");
+        order.setUser(user);
         Mockito.when(orderRepo.findById(1L)).thenReturn(Optional.of(order));
         Mockito.when(orderRepo.findById(2L)).thenReturn(Optional.empty());
         Mockito.when(orderRepo.findAll()).thenReturn(Arrays.asList(order));

@@ -31,11 +31,15 @@
             </tr>
             <tr>
                 <td>Ordered by:</td>
-                <td>${order.getUser().getFirstName()} ${order.getUser().getLastName()}</td>
+                <td>${order.getUser().getNickname()}</td>
             </tr>
             <tr>
                 <td>Email:</td>
                 <td>${order.getUser().getEmail()}</td>
+            </tr>
+            <tr>
+                <td>Phone:</td>
+                <td>${(empty order.getUser().getPhone())?"unknown":order.getUser().getPhone()}</td>
             </tr>
             <tr>
                 <td>Executed:</td>
@@ -67,6 +71,7 @@
                         "</form>"
                     );
                 }
-            %>            
+            %> 
+        <script src="javascript/index.js"></script>
     </body>
 </html>

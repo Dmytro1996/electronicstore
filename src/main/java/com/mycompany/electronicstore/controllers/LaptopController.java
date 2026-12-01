@@ -9,7 +9,7 @@ import com.mycompany.electronicstore.model.Commodity;
 import com.mycompany.electronicstore.service.impl.LaptopServiceImpl;
 import java.util.List;
 import java.util.stream.Collectors;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -64,6 +64,6 @@ public class LaptopController {
     @PostMapping("/buy/{id}")
     public String buy(@PathVariable("id") long id){
         basket.add(laptopService.readById(id));        
-        return "redirect:\\laptop\\all";
+        return "redirect:/laptop/all";
     }
 }

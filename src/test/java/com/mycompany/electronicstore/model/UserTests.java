@@ -5,14 +5,12 @@
  */
 package com.mycompany.electronicstore.model;
 
-import java.util.Arrays;
 import java.util.Set;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import javax.validation.ConstraintViolation;
-import javax.validation.Validation;
-import javax.validation.Validator;
-import javax.validation.ValidatorFactory;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
+import jakarta.validation.ValidatorFactory;
 import static org.junit.Assert.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -33,15 +31,11 @@ public class UserTests {
     @BeforeEach
     public void init(){
         user=new User();
-        user.setId(1);
         user.setFirstName("Firstname");
         user.setLastName("Lastname");
+        user.setNickname("Some User");
         user.setEmail("mail@mail.com");
-        user.setPassword("q1w2e3r4");
-        Order order=new Order();
-        order.setId(1);
-        user.setOrders(Arrays.asList(order));
-        user.setRole(Role.USER);
+        user.setPhone("380123456789");
     }
     
     @Test
@@ -52,10 +46,9 @@ public class UserTests {
         
         assertEquals("Firstname", user.getFirstName());
         assertEquals("Lastname", user.getLastName());
+        assertEquals("Some User", user.getNickname());
         assertEquals("mail@mail.com", user.getEmail());
-        assertEquals("q1w2e3r4", user.getPassword());
-        assertEquals("1", user.getOrders().stream().map(o->""+o.getId()).collect(Collectors.joining()));
-        assertEquals(Role.USER, user.getRole());
+        assertEquals("380123456789", user.getPhone());
         assertEquals(0, violations.size()); 
     }
     
@@ -72,10 +65,31 @@ public class UserTests {
     }
     
     public static Stream<Arguments> provideInvalidNames(){
-        return Stream.of(Arguments.of("john", "john"),
-                Arguments.of("JoHn", "JoHn"),                
-                Arguments.of("", ""),
-                Arguments.of(null, null));
+        return Stream.of(Arguments.of("", ""),
+                Arguments.of("****", "****"),
+                Arguments.of("////", "////"),
+                Arguments.of("++++", "++++"),
+                Arguments.of("%%%%", "%%%%"));
+    }
+    
+    @ParameterizedTest
+    @MethodSource("provideInvalidNicknames")
+    public void createUserWithInvalidNickname(String input, String errorValue){
+        user.setNickname(input);
+        ValidatorFactory factory=Validation.buildDefaultValidatorFactory();
+        Validator validator=factory.getValidator();
+        Set<ConstraintViolation<User>> violations=validator.validate(user);
+        
+        assertEquals(1, violations.size());
+    }
+    
+    public static Stream<Arguments> provideInvalidNicknames(){
+        return Stream.of(Arguments.of("", ""),
+                Arguments.of(null, null),
+                Arguments.of("****", "****"),
+                Arguments.of("////", "////"),
+                Arguments.of("++++", "++++"),
+                Arguments.of("%%%%", "%%%%"));
     }
     
     @ParameterizedTest
@@ -98,8 +112,8 @@ public class UserTests {
     }
     
     @ParameterizedTest
-    @MethodSource("provideInvalidPasswords")
-    public void createUserWithInvalidPassword(String input, String errorValue){
+    @MethodSource("provideInvalidPhones")
+    public void createUserWithInvalidPhone(String input, String errorValue){
         user.setEmail(input);
         ValidatorFactory factory=Validation.buildDefaultValidatorFactory();
         Validator validator=factory.getValidator();
@@ -108,23 +122,13 @@ public class UserTests {
         assertEquals(1, violations.size());
     }
     
-    public static Stream<Arguments> provideInvalidPasswords(){
+    public static Stream<Arguments> provideInvalidPhones(){
         return Stream.of(Arguments.of("", ""),
                 Arguments.of(null, null),
                 Arguments.of("aaaaaaaa", "aaaaaaaa"),
                 Arguments.of("111111", "111111"),
-                Arguments.of("a1a1", "a1a1"),
-                Arguments.of("a1a1@", "a1a1@"));
-    }
-    
-    @Test
-    public void createUserWithInvalidRole(){
-        user.setRole(null);
-        ValidatorFactory factory=Validation.buildDefaultValidatorFactory();
-        Validator validator=factory.getValidator();
-        Set<ConstraintViolation<User>> violations=validator.validate(user);
-        
-        assertEquals(1, violations.size());
+                Arguments.of("+12345", "+12345"),
+                Arguments.of("+38012a3456789", "+38012a3456789"));
     }
     
 }

@@ -9,13 +9,14 @@ package com.mycompany.electronicstore.model;
 import electronicstore.exceptions.NumericValueException;
 import electronicstore.exceptions.ResolutionException;
 import electronicstore.exceptions.StringFieldException;*/
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.List;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.ManyToMany;
-import javax.persistence.Table;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Pattern;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 /**
  *
  * @author dmytr
@@ -30,7 +31,8 @@ public class Accesorie extends Commodity{
     private String type;
     @Column(name="short_description")
     private String shortDescription;
-    @ManyToMany(mappedBy="acc")
+    @ManyToMany(mappedBy="acc")    
+    @JsonIgnore
     private List<Order> orders;
     
     public Accesorie(){

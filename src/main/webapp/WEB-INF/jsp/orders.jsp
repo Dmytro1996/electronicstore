@@ -41,12 +41,12 @@
                   <th>Id</th>
                   <th>Fullname</th>
                   <th colspan="2">Executed</th>                  
-              </tr>              
+              </tr>
               <c:forEach items="${orders}" var="order">
                   <tr>
                       <td>${order.getId()}</td>
                       <td><a href="/orders/read/${order.getId()}">
-                              ${order.getUser().getFirstName()} ${order.getUser().getLastName()} 
+                              ${order.getUser().getNickname()} 
                           </a>
                       </td>
                       <td>${order.isExecuted()}</td>

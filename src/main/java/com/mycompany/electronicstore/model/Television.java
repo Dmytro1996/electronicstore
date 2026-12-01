@@ -5,11 +5,12 @@
  */
 package com.mycompany.electronicstore.model;
 //import electronicstore.exceptions.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.List;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.ManyToMany;
-import javax.persistence.Table;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.Table;
 /**
  *
  * @author dmytr
@@ -21,7 +22,8 @@ public class Television extends ScreenCommodity {
      private boolean threeD;      
      @Column(name="smart_tv")
      private boolean smartTv;
-     @ManyToMany(mappedBy="tvs")
+     @ManyToMany(mappedBy="tvs")    
+    @JsonIgnore
      private List<Order> orders;
 
     public Television(){}

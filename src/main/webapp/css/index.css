@@ -107,7 +107,7 @@ footer h2{
   text-align:center;
   font-size:15px;
 }
-#popup_window,#loginFormContainer{
+#popup_window{
   position: fixed;
   top: 50%;
   left: 50%;
@@ -153,7 +153,7 @@ footer h2{
     float:right;
     margin-bottom:10px;
 }
-#close,#closeLoginForm {
+#close {
   cursor: pointer;
   border: none;
   outline: none;
@@ -175,7 +175,7 @@ footer h2{
     float:left;
     margin-bottom:10px;
 }
-#apply,#basket,#filterBtn,#send,#loginMenuOpener,#logoutButton,#submitOrderFilterCriteria,
+#apply,#basket,#filterBtn,#send,#sign-in-btn,#logoutButton,#submitOrderFilterCriteria,
        #register,#execute,.buy,.remove{
    color:white;
    font-family: 'Arial Black';
@@ -185,12 +185,12 @@ footer h2{
    box-shadow:10px 5px #999;
    cursor: pointer;   
 }
-#apply:hover,#basket:hover,#send:hover,#logoutButton:hover,#loginMenuOpener:hover,
+#apply:hover,#basket:hover,#send:hover,#logoutButton:hover,#sign-in-btn:hover,
          #filterBtn:hover,#submitOrderFilterCriteria:hover,#execute:hover,
          #register:active,.buy:hover,.remove:hover{
     background-color: rgb(50,100,110);
 }
-#apply:active,#basket:active,#logoutButton:active,#loginMenuOpener:active,
+#apply:active,#basket:active,#logoutButton:active,#sign-in-btn:active,
          #filterBtn:active,#send:hover,#submitOrderFilterCriteria:active,#execute:active,
          #register:active,buy:active,.remove:active{
   background-color: rgb(50,100,110);
@@ -198,48 +198,9 @@ footer h2{
   transform: translateY(4px);
 }
 
-#loginMenu{
-    display:none;
-    position:absolute;
-    background-color: white;
-    min-width: 120px;
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-    font-family: initial;
-    margin-top: 25px;
-}
-
-#loginButton{
-    background-color: white;
-    width:100%;
-    border:none;
-    text-align: left;
-}
-
-#loginMenu a{
-    text-decoration: none;     
-    color:black;    
-    display:block;    
-}
-
-#loginFormContainer{
-    color:black;
-    font-family: initial;
-}
-
-#loginFormContainer table{
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 5px;
-}
-
-.loginDropdown,#logoutButtonContainer{
+.loginButtonContainer,#logoutButtonContainer{
     display:flex;
     justify-content: flex-end;
-}
-
-#loginToOrder{
-    color:blue;
-    text-decoration: underline;
 }
 
 .emptyBasket{
@@ -270,6 +231,78 @@ footer h2{
 #userNotFoundErrorMessage{
     color:red;
 }
+
+/*AI Chat Window*/
+/*Open chat button*/
+.ai-chat-open-button {
+  background-color: #555;
+  color: white;
+  padding: 16px 20px;
+  border: none;
+  cursor: pointer;
+  opacity: 0.8;
+  position: fixed;
+  bottom: 23px;
+  right: 28px;
+  width: 280px;
+}
+
+/* The popup chat - hidden by default */
+.ai-chat-popup {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  right: 15px;
+  border: 3px solid #f1f1f1;
+  z-index: 9;
+}
+
+/* Add styles to the form container */
+.ai-chat-container {
+  max-width: 300px;
+  padding: 10px;
+  background-color: white;
+}
+
+/* Full-width textarea */
+.ai-chat-container textarea {
+  width: 100%;
+  padding: 15px;
+  margin: 5px 0 22px 0;
+  border: none;
+  background: #f1f1f1;
+  resize: none;
+  min-height: 200px;
+}
+
+/* When the textarea gets focus, do something */
+.ai-chat-container textarea:focus {
+  background-color: #ddd;
+  outline: none;
+}
+
+/* Set a style for the submit/send button */
+.ai-chat-container .send-to-ai-btn, .ai-chat-container .ai-chat-close-btn {
+  background-color: #04AA6D;
+  color: white;
+  padding: 16px 20px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  margin-bottom:10px;
+  opacity: 0.8;
+}
+
+/* Add a red background color to the cancel button */
+.ai-chat-container .ai-chat-close-btn {
+  background-color: red;
+}
+
+/* Add some hover effects to buttons */
+.ai-chat-container .ai-chat-close-btn:hover, .ai-chat-open-button:hover {
+  opacity: 1;
+}
+
 @media(max-width:980px){
   #links{    
     display:flex;

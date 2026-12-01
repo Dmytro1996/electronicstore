@@ -7,17 +7,17 @@ package com.mycompany.electronicstore.model;
 
 import java.util.ArrayList;
 import java.util.List;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.JoinTable;
-import javax.persistence.ManyToMany;
-import javax.persistence.ManyToOne;
-import javax.persistence.Table;
-import javax.validation.constraints.NotNull;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
 
 /**
  *
@@ -30,10 +30,6 @@ public class Order {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-    @NotNull
-    @ManyToOne
-    @JoinColumn(name="user_id")
-    private User user;
     @Column
     private boolean executed;
     @ManyToMany
@@ -56,16 +52,16 @@ public class Order {
             joinColumns=@JoinColumn(name="order_id"),
             inverseJoinColumns=@JoinColumn(name="acc_id"))
     private List<Accesorie> acc;
+    @NotNull
+    @ManyToOne
+    @JoinColumn(name="user_id")
+    private User user;
 
     public Order() {
     }
 
     public long getId() {
         return id;
-    }
-
-    public User getUser() {
-        return user;
     }
 
     public boolean isExecuted() {
@@ -96,12 +92,12 @@ public class Order {
         return comms;
     }
 
-    public void setId(long id) {
-        this.id = id;
+    public User getUser() {
+        return user;
     }
 
-    public void setUser(User user) {
-        this.user = user;
+    public void setId(long id) {
+        this.id = id;
     }
 
     public void setExecuted(boolean executed) {
@@ -122,6 +118,10 @@ public class Order {
 
     public void setAcc(List<Accesorie> acc) {
         this.acc = acc;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
     
 }

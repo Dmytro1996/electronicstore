@@ -5,16 +5,16 @@
  */
 package com.mycompany.electronicstore.service.impl;
 
-import com.mycompany.electronicstore.model.ITCommodity;
 import com.mycompany.electronicstore.model.MobileDevice;
 import com.mycompany.electronicstore.repository.MobileDeviceRepository;
 import com.mycompany.electronicstore.service.MobileDeviceService;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
-import javax.persistence.EntityNotFoundException;
+import jakarta.persistence.EntityNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -25,9 +25,14 @@ import org.springframework.stereotype.Service;
 @Service
 public class MobileServiceImpl implements MobileDeviceService {
     
+    private final MobileDeviceRepository mobileRepo;
+    
+    private final Logger logger=LoggerFactory.getLogger(MobileServiceImpl.class);
+
     @Autowired
-    MobileDeviceRepository mobileRepo;
-    Logger logger=LoggerFactory.getLogger(MobileServiceImpl.class);
+    public MobileServiceImpl(MobileDeviceRepository mobileRepo) {
+        this.mobileRepo = mobileRepo;
+    }
     
     public String getByCriterias(double minPrice,double maxPrice,String screenSize,
            String brand,String[] operMem,String intMem,String extMem,
@@ -56,7 +61,8 @@ public class MobileServiceImpl implements MobileDeviceService {
         }
         throw new EntityNotFoundException("Mobile device wit id="+id+" not found");
     }
-        
+    
+    @Tool    
     public List<MobileDevice> getAll(){
         return mobileRepo.findAll();
     }

@@ -6,7 +6,7 @@
 <%@page import="com.mycompany.electronicstore.model.Commodity"%>
 <%@page import="java.util.List"%>
 <%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
@@ -30,9 +30,10 @@
           <a href="/laptop/all"><img src="images/laptop-laptops.jpeg" alt="Laptops"><div>Laptops</div></a>
           <a href="acc/all"><img src="images/acc-accesories.jpg" alt="Accesories"><div>Accesories</div></a>          
         </div>
-        <sec:authorize access="hasAuthority('ADMIN')">
+        <sec:authorize access="hasRole('ADMIN')">
             <a href="/orders/all">See orders</a>
         </sec:authorize>
+        <jsp:include page="ai-chat-window.jsp"/>
         <h2 id="popularCommoditiesHeader">Popular commodities</h2>
         
         <% 

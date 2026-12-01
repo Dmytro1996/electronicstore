@@ -10,7 +10,7 @@ import com.mycompany.electronicstore.service.AccesorieService;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -63,6 +63,6 @@ public class AccesorieController {
     @PostMapping("/buy/{id}")
     public String buy(@PathVariable("id") long id){
         basket.add(accService.readById(id));        
-        return "redirect:\\acc\\all";
+        return "redirect:/acc/all";
     }
 }

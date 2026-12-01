@@ -5,12 +5,12 @@
  */
 package com.mycompany.electronicstore.model;
 
-import javax.persistence.Column;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
-import javax.persistence.MappedSuperclass;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Positive;
+import jakarta.persistence.Column;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.MappedSuperclass;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 /**
  *
@@ -33,15 +33,15 @@ public abstract class ScreenCommodity extends Commodity{
     public double getScreenSize() {
         return screenSize;
     }
+    
     public Resolution getRes() {
         return res;
     }
+    
     public void setScreenSize(double screenSize) {
         this.screenSize = screenSize;
     }
-    public void setScreenSize(int screenSize){
-        this.screenSize = screenSize;
-    }
+    
     public void setRes(Resolution res) {
         this.res = res;
     }    

@@ -8,12 +8,15 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <sec:authorize access="!isAuthenticated()">
-    <div class="loginDropdown" sec:authorize access="!isAuthenticated()">
-          <button id="loginMenuOpener" class="fas fa-sign-in-alt" >Sign in</button>          
+    <div class="loginButtonContainer" sec:authorize access="!isAuthenticated()">
+          <form action="/oauth2/authorization/okta">
+            <input type="submit" id="sign-in-btn" value="Sign in"/>
+        </form>
+          <%--<button id="loginMenuOpener" class="fas fa-sign-in-alt" >Sign in</button>          
           <div id="loginMenu">
               <a href="/users/create">Registration</a>
               <a href="/oauth2/authorization/okta">Login</a>
-          </div>
+          </div>--%>
     </div>
 </sec:authorize>
 <sec:authorize access="isAuthenticated()">
@@ -24,7 +27,7 @@
         </form>
     </div>
 </sec:authorize>
-<div id="loginFormContainer">
+<%--<div id="loginFormContainer">
         <input type="button" id="closeLoginForm" value="&times;"><br>
         <%
             if(request.getParameter("userNotFound")!=null){
@@ -57,4 +60,4 @@
             <input type="reset" value="Reset"/>
         </form>
         <p>Don't have an account?Create one <a href="/users/create">here</a></p>
-    </div>
+    </div>--%>

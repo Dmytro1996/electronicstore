@@ -13,13 +13,13 @@ import com.mycompany.electronicstore.service.LaptopService;
 import com.mycompany.electronicstore.service.impl.LaptopServiceImpl;
 import java.util.Arrays;
 import static org.junit.Assert.assertEquals;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
 import org.mockito.Mockito;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.TestConfiguration;
-import org.springframework.context.annotation.Bean;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
@@ -28,23 +28,21 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
  * @author dmytr
  */
 @ExtendWith(SpringExtension.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class LaptopServiceTests {
-    
-    @TestConfiguration
-    static class LaptopServiceTestCofig{        
-        @Bean
-        public LaptopService laptopService(){
-            return new LaptopServiceImpl();
-        }
-    }
-    
-    @Autowired
-    private LaptopService laptopService;
     
     @MockitoBean
     private LaptopRepository laptopRepo;
     
+    @InjectMocks
+    private LaptopService laptopService;
+    
     private Laptop laptop;
+    
+    @BeforeAll
+    public void init() {
+        laptopService = new LaptopServiceImpl(laptopRepo);
+    }
     
     @BeforeEach
     public void setUp(){

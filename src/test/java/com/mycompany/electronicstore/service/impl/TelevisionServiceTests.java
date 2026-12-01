@@ -13,13 +13,13 @@ import com.mycompany.electronicstore.service.TelevisionService;
 import com.mycompany.electronicstore.service.impl.TvServiceImpl;
 import java.util.Arrays;
 import static org.junit.Assert.assertEquals;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
 import org.mockito.Mockito;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.TestConfiguration;
-import org.springframework.context.annotation.Bean;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
@@ -28,23 +28,21 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
  * @author dmytr
  */
 @ExtendWith(SpringExtension.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class TelevisionServiceTests {
-     
-    @TestConfiguration
-    static class TelevisionServiceTestCofig{        
-        @Bean
-        public TelevisionService televisionService(){
-            return new TvServiceImpl();
-        }
-    }
-    
-    @Autowired
-    private TelevisionService tvService;
-    
+        
     @MockitoBean
     private TelevisionRepository tvRepo;
     
+    @InjectMocks
+    private TelevisionService tvService;
+    
     private Television tv;
+    
+    @BeforeAll
+    public void init() {
+        tvService = new TvServiceImpl(tvRepo);
+    }
     
     @BeforeEach
     public void setUp(){

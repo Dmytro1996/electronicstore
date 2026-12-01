@@ -95,55 +95,6 @@ if(document.querySelector('.shouldBasketBeOpened')!==null){
     openBasket(document.querySelector('#popup_window'));
 }
 
-var loginMenuOpenerBtn=document.querySelector('#loginMenuOpener');
-if(loginMenuOpenerBtn!==null){loginMenuOpenerBtn.addEventListener('click',openLoginMenu);}
-function openLoginMenu(){
-    //window.addEventListener('click',closeDropDownMenu);
-    document.querySelector('#loginMenu').style.display='block';
-    loginMenuOpenerBtn.removeEventListener('click',openLoginMenu);
-    loginMenuOpenerBtn.addEventListener('click',closeLoginMenu);    
-}
-function closeLoginMenu(){
-    document.querySelector('#loginMenu').style.display='none';
-    loginMenuOpenerBtn.removeEventListener('click',closeLoginMenu);
-    //window.removeEventListener('click',closeDropDownMenu);
-    loginMenuOpenerBtn.addEventListener('click',openLoginMenu);
-}
-let loginBtn=document.querySelector('#loginButton');
-if(loginBtn!==null){loginBtn.addEventListener('click',showLoginForm);}
-if(document.getElementById('userNotFoundErrorMessage')!==null){
-    showLoginForm();
-}
-var loginToOrder=document.querySelector('#loginToOrder');
-if(loginToOrder!==null){
-    loginToOrder.onclick=function(){  
-        const basket = document.getElementById('popup_window');
-        closeBasket(basket);
-        showLoginForm();    
-};
-}
-function showLoginForm(){
-    overlay.classList.add('active');
-    document.querySelector("#loginFormContainer").style.display='block';    
-}
-let closeLoginFormBtn=document.querySelector('#closeLoginForm');
-closeLoginFormBtn.addEventListener('click',closeLoginForm);
-function closeLoginForm(){
-    overlay.classList.remove('active');
-    document.querySelector("#loginFormContainer").style.display='none';
-}
-
-window.onclick=function(event){    
-    if(event.target!==loginMenuOpenerBtn){
-        //if(event.target!==loginToOrder){
-            if(document.querySelector('#loginMenu')!==null && 
-                    document.querySelector('#loginMenu').style.display==='block'){
-                closeLoginMenu();
-            }
-        //}
-    }    
-};
-
 function openForm() {
   document.getElementById("myForm").style.display = "block";
 }

@@ -82,6 +82,7 @@ public class WebSecurityConfigurer/* extends WebSecurityConfigurerAdapter*/ {
                 //.oauth2ResourceServer(Customizer.withDefaults())
                 //.oauth2Login(Customizer.withDefaults())
                 //.logout(logout -> logout.logoutSuccessHandler(oidcLogoutSuccessHandler()))
+                .logout(logout -> logout.logoutSuccessUrl("/index"))
                 .csrf(csfr -> csfr.disable())
                 .build();
         //return http.build();

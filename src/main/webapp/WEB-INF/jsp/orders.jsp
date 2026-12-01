@@ -46,7 +46,7 @@
                   <tr>
                       <td>${order.getId()}</td>
                       <td><a href="/orders/read/${order.getId()}">
-                              ${order.getUser().getName()} 
+                              ${order.getUser().getNickname()} 
                           </a>
                       </td>
                       <td>${order.isExecuted()}</td>

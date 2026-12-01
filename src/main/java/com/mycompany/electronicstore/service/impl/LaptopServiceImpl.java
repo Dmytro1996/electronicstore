@@ -21,8 +21,12 @@ import org.springframework.stereotype.Service;
 @Service
 public class LaptopServiceImpl implements LaptopService {
     
+    private final LaptopRepository laptopRepo;
+
     @Autowired
-    LaptopRepository laptopRepo;
+    public LaptopServiceImpl(LaptopRepository laptopRepo) {
+        this.laptopRepo = laptopRepo;
+    }
     
     public String getByCriterias(double minPrice,double maxPrice,String screenSize,
            String brand,String resolution,String[] operMem,String intMem){

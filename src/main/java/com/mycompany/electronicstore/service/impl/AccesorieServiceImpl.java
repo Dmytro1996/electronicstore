@@ -22,8 +22,12 @@ import org.springframework.ai.tool.annotation.Tool;
 @Service
 public class AccesorieServiceImpl implements AccesorieService{
     
+    private final AccesorieRepository accRepo;
+
     @Autowired
-    private AccesorieRepository accRepo;
+    public AccesorieServiceImpl(AccesorieRepository accRepo) {
+        this.accRepo = accRepo;
+    }
 
     public String getByCriterias(double minPrice,double maxPrice,String brand,String[] name){
         List<Accesorie> acc=accRepo.findByPrice(minPrice, maxPrice);

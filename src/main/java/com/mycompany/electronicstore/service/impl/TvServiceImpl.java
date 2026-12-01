@@ -22,8 +22,12 @@ import org.springframework.stereotype.Service;
 @Service
 public class TvServiceImpl implements TelevisionService {
     
+    private final TelevisionRepository tvRepo;
+
     @Autowired
-    TelevisionRepository tvRepo;
+    public TvServiceImpl(TelevisionRepository tvRepo) {
+        this.tvRepo = tvRepo;
+    }
     
     public String getByCriterias(double minPrice,double maxPrice,String screenSize,
            String brand,String resolution,String[] smartTv,String[]  threeD){

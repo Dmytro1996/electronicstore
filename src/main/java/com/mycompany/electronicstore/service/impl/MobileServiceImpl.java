@@ -25,9 +25,14 @@ import org.springframework.stereotype.Service;
 @Service
 public class MobileServiceImpl implements MobileDeviceService {
     
+    private final MobileDeviceRepository mobileRepo;
+    
+    private final Logger logger=LoggerFactory.getLogger(MobileServiceImpl.class);
+
     @Autowired
-    MobileDeviceRepository mobileRepo;
-    Logger logger=LoggerFactory.getLogger(MobileServiceImpl.class);
+    public MobileServiceImpl(MobileDeviceRepository mobileRepo) {
+        this.mobileRepo = mobileRepo;
+    }
     
     public String getByCriterias(double minPrice,double maxPrice,String screenSize,
            String brand,String[] operMem,String intMem,String extMem,
